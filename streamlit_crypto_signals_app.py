@@ -1,6 +1,5 @@
 # streamlit-crypto-signals-app.py
-# Version: 1.0 - Minimal Streamlit app that analyzes multiple cryptos (CoinGecko)
-# and produces pragmatic, "prudente" buy suggestions and copy-paste commands
+# Version: 1.1 - Risolto problema duplicate widget ID
 
 import streamlit as st
 import requests
@@ -32,7 +31,6 @@ def fetch_price_history(coin_id, days=60, vs_currency='usd'):
     r = requests.get(url, params=params, timeout=20)
     r.raise_for_status()
     data = r.json()
-    # 'prices' is list of [timestamp, price]
     prices = data.get('prices', [])
     df = pd.DataFrame(prices, columns=['timestamp', 'price'])
     df['timestamp'] = pd.to_datetime(df['timestamp'], unit='ms')
@@ -129,9 +127,7 @@ if refresh or (time.time() - st.session_state['last_run'] > 60*60):
         st.error('Errore fetching markets: {}'.format(e))
         st.stop()
 
-    coins_to_analyze = []
-    for m in markets:
-        coins_to_analyze.append((m['id'], m['symbol']))
+    coins_to_analyze = [(m['id'], m['symbol']) for m in markets]
 
     progress = st.progress(0)
     results = []
@@ -164,11 +160,10 @@ if 'df_sorted' in st.session_state:
     st.subheader('Top selezionate dalla strategia prudente')
     st.dataframe(df_sorted[['symbol','price','ema30','rsi14','momentum_pct','score']].round(4))
 
-    top_n = int(st.sidebar.number_input('Quante raccomandazioni vuoi (top N)?', min_value=1, max_value=10, value=3))
-    top = st.session_state['df_sorted'].head(top_n)
+    top = df_sorted.head(int(top_n))
 
     st.markdown('---')
-    st.subheader(f'I migliori {top_n} candidati per ACQUISTO (PRUDENTE)')
+    st.subheader(f'I migliori {int(top_n)} candidati per ACQUISTO (PRUDENTE)')
 
     for _, row in top.iterrows():
         symbol = row['symbol']
