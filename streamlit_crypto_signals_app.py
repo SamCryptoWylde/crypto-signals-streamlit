@@ -7,47 +7,23 @@ import urllib.parse
 
 st.set_page_config(page_title="Crypto Signals - Prudente", layout="wide")
 
-# -------------------- Schermata di benvenuto con estetica migliorata --------------------
+# -------------------- Schermata di benvenuto semplice --------------------
 if 'start_app' not in st.session_state:
     st.session_state['start_app'] = False
 
 if not st.session_state['start_app']:
-    # Banner colorato
-    st.markdown("""
-    <div style='background-color:#f0f2f6;padding:30px;border-radius:15px'>
-        <h1 style='text-align:center'>👋 Benvenuto in Crypto Signals</h1>
-        <p style='text-align:center;font-size:18px'>Strategia prudente con EMA30 e RSI14<br>
-        Comandi pronti da copiare su Nexo</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    # Feature card con emoji
-    st.markdown("""
-    <div style='display:flex;justify-content:space-around;margin-top:20px'>
-        <div style='text-align:center;padding:15px;border-radius:10px;background-color:#e0f7fa;width:30%'>
-            🚀 Analisi tecnica base con EMA30 e RSI14
-        </div>
-        <div style='text-align:center;padding:15px;border-radius:10px;background-color:#fff9c4;width:30%'>
-            📋 Comandi pronti da copiare su Nexo
-        </div>
-        <div style='text-align:center;padding:15px;border-radius:10px;background-color:#ffe0b2;width:30%'>
-            💰 Decidi tu sempre l'importo da investire
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.image("https://i.imgur.com/6aP1fBk.png", caption="Crypto Signals", use_column_width=True)
+    st.title("👋 Benvenuto su Crypto Signals App")
 
     # Pulsante centrato per iniziare l'app
     if st.button("Inizia l'analisi", key='start_button'):
         st.session_state['start_app'] = True
 
-    # Pulsante condivisione WhatsApp in alto a destra
+    # Pulsante condivisione WhatsApp
     app_url = "https://crypto-signals-app-samcryptowylde.streamlit.app/"
     message = f"Guarda questa fantastica app di segnali crypto: {app_url}"
     whatsapp_url = f"https://api.whatsapp.com/send?text={urllib.parse.quote(message)}"
 
-    col1, col2 = st.columns([6,1])
+    col1, col2, col3 = st.columns([1,1,1])
     with col2:
         st.markdown(f"[💬 Condividi su WhatsApp]({whatsapp_url})", unsafe_allow_html=True)
 
@@ -78,7 +54,7 @@ if st.session_state['start_app']:
 2) Copia il comando generato e incollalo su Nexo per eseguire manualmente
 3) Decidi tu l'importo da investire""")
 
-    # Tutte le funzioni helper e il resto del codice dell'app originale
+    # Funzioni helper e analisi come nell'app precedente
     def fetch_markets(vs_currency='usd', per_page=50, page=1):
         url = 'https://api.coingecko.com/api/v3/coins/markets'
         params = {'vs_currency': vs_currency,'order':'market_cap_desc','per_page':per_page,'page':page,'price_change_percentage':'24h'}
